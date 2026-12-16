@@ -10,119 +10,20 @@
 </head>
 <body>
 <pre>
-motd - 10/##/2026
+motd - 12/##/2026
 -----------------
 
-<a id="4fee20a1e1aa596cf5005171b78bb46c">10/25/2026</a>    App to remove AI from MacOS:
+<a id="0062445b869cfff349e9457259fa0af2">12/15/2026</a>    LittleSnitch for Linux:
 
-              <a href="https://github.com/omlahore/RemoveMacAI">https://github.com/omlahore/RemoveMacAI</a>
+              <a href="https://help.obdev.at/littlesnitch-linux/introduction">https://help.obdev.at/littlesnitch-linux/introduction</a>
 
-              @12:58
-
-<a id="82dff8f3d225468352c0dd41fdee8712">10/25/2026</a>    Manual fix for compromised eMudhra intermediate CAs on MacOS:
-
-              <a href="https://support.apple.com/en-us/149555">https://support.apple.com/en-us/149555</a>
-
-              To remove root CA certificates from /etc/ssl/cert.pem:
-
-              1. Back up the file. If a backup already exists, this command
-                 keeps it:
-
-                 [ -e /etc/ssl/cert.pem.orig ] || sudo cp -p /etc/ssl/cert.pem /etc/ssl/cert.pem.orig
-
-              2. Remove emSign ECC Root CA - G3. This command makes a copy of
-                 the file without emSign ECC Root CA - G3, checks that the copy
-                 isn&#39;t empty, and replaces the original. It shows nothing when
-                 it succeeds:
-
-                 t=$(mktemp) &amp;&amp; awk -v s=&#39;=== /C=IN/OU=emSign PKI/O=eMudhra Technologies Limited/CN=emSign ECC Root CA - G3&#39; &#39;/^(===|###) /{skip=0} $0==s{skip=1} !skip&#39; /etc/ssl/cert.pem &gt; &#34;$t&#34; &amp;&amp; [ -s &#34;$t&#34; ] &amp;&amp; sudo install -m 0644 -o root -g wheel &#34;$t&#34; /etc/ssl/cert.pem; rm -f &#34;$t&#34;
-
-              3. [] Remov[e] emSign ECC Root CA - G3 doesn&#39;t block the six
-                 certificates that Sectigo cross-signed, because these tools
-                 can still verify them through AAA Certificate Services. To
-                 stop these tools from accepting those six certificates through
-                 the file until you install Apple&#39;s software update, you can
-                 also remove AAA Certificate Services. This command works the
-                 same way as the one in step 2:
-
-                 t=$(mktemp) &amp;&amp; awk -v s=&#39;=== /C=GB/ST=Greater Manchester/L=Salford/O=Comodo CA Limited/CN=AAA Certificate Services&#39; &#39;/^(===|###) /{skip=0} $0==s{skip=1} !skip&#39; /etc/ssl/cert.pem &gt; &#34;$t&#34; &amp;&amp; [ -s &#34;$t&#34; ] &amp;&amp; sudo install -m 0644 -o root -g wheel &#34;$t&#34; /etc/ssl/cert.pem; rm -f &#34;$t&#34;
-
-              4. Check the result. This command lists either root CA
-                 certificate if it&#39;s still in the file. If you removed both, it
-                 shows nothing. If the command shows an error, restore the
-                 backup from step 1.
-
-                 openssl crl2pkcs7 -nocrl -certfile /etc/ssl/cert.pem | openssl pkcs7 -print_certs -noout | grep -E &#39;emSign ECC Root CA - G3|AAA Certificate Services&#39;.
-
-              @12:52
-
-<a id="57cd92057e1c27080bfba754e766a63a">10/21/2026</a>    White dwarfs may come in a variety of colors:
-
-              <a href="https://www.thebrighterside.news/post/a-white-dwarfs-unusual-atmosphere-gives-it-a-ghostly-green-glow/">https://www.thebrighterside.news/post/a-white-dwarfs-unusual-atmosphere-gives-it-a-ghostly-green-glow/</a>
-              <a href="https://arxiv.org/abs/2610.18966">https://arxiv.org/abs/2610.18966</a>
-
-              &#34;If metals such as carbon, calcium, or sodium are present in
-              the[] ultra-dense atmospheres [of a white dwarf], extreme
-              broadening of atomic and molecular opacities can produce optical
-              spectra that diverge significantly from blackbodies. We
-              investigated how the combination of temperature and chemical
-              composition can affect the perceived colours (chromaticity) of
-              white dwarfs. While we found that most white dwarfs are similar
-              in colour to blackbodies, we also demonstrate examples of known
-              stars that would appear yellow, green, cyan, pink, or purple if
-              viewed close enough for their stellar discs to be resolved.&#34;
-
-              @21:17
-
-<a id="37f64ee01edba7c7ad72aee87d318300">10/21/2026</a>    Classical Music Explained:
-
-              <a href="https://www.youtube.com/@ClassicsExplained/videos">https://www.youtube.com/@ClassicsExplained/videos</a>
-
-              @21:11
-
-<a id="f02e0e599d71d8481a8d07d83a495620">10/21/2026</a>    My Computer for Nautilus:
-
-              <a href="https://github.com/yannmasoch/nautilus-my-computer">https://github.com/yannmasoch/nautilus-my-computer</a>
-
-              @21:08
-
-<a id="1dc06658607b98fdee83320a2a87c4be">10/15/2026</a>    Fermium-255 has non-spherical nucleus:
-
-              <a href="https://www.thebrighterside.news/post/lasers-reveal-a-rugby-ball-shaped-nucleus-inside-fermium-255/">https://www.thebrighterside.news/post/lasers-reveal-a-rugby-ball-shaped-nucleus-inside-fermium-255/</a>
-
-              &#34;High-resolution laser measurements show that the heavy nucleus
-              is strongly elongated and carries magnetic properties that differ
-              sharply from older estimates.
-
-              The isotope contains 100 protons and 155 neutrons. Researchers
-              determined that its nucleus has a stable prolate shape, meaning
-              it resembles a rugby ball rather than a sphere.&#34;
-
-              @22:50
-
-<a id="c8726ad88e54a0370cd592bf4863de12">10/15/2026</a>    Experimental cold resistant alloys:
-
-              <a href="https://www.nature.com/articles/s41586-026-11065-7">https://www.nature.com/articles/s41586-026-11065-7</a>
-
-              &#34;Our findings demonstrate that NbTi-based alloys can retain
-              exceptional damage tolerance, with no measurable [ductile to
-              brittle transition temperature] observed down to 20K. These
-              properties are derived from a global mechanistic sequence that is
-              unusual for bcc alloys in tension[.] ... Whereas most metallic
-              alloys (particularly those with the [face centered cubic]
-              structure) generate high toughness from a global sequence that
-              begins with dislocation glide and progresses to twinning and a
-              phase transformation that delocalizes dislocation-induced
-              damage[], the global sequence in the current alloys begins with
-              twinning (mediated by screw dislocation core transformation)
-              coupled to a phase transformation that nucleates dislocations to
-              dissipate stress concentrations produced by the former two
-              mechanisms.&#34;
-
-              @22:27
+              @21:24
 
 Older
 -----
+
+10/##/2026    <a href="https://srirangav.github.io/motd/2026/10/motd.txt">https://srirangav.github.io/motd/2026/10/motd.txt</a>
+              <a href="https://srirangav.github.io/motd/2026/10/index.html">https://srirangav.github.io/motd/2026/10/index.html</a>
 
 01/##/2026    <a href="https://srirangav.github.io/motd/2026/01/motd.txt">https://srirangav.github.io/motd/2026/01/motd.txt</a>
               <a href="https://srirangav.github.io/motd/2026/01/index.html">https://srirangav.github.io/motd/2026/01/index.html</a>
